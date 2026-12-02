@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>رحلة استكشاف شمال سيناء</title>
+    <link rel="icon" href="assets/icons/boy.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- <a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a> -->
+    <!-- Header -->
+    <header class="nav" id="top">
+        <a class="brand" href="#home">
+            <img src="assets/icons/boy.svg" width="40" height="40">
+            <span data-i18n="siteName">رحلة استكشاف شمال سيناء</span>
+        </a>
+        <button class="menu-btn" id="menuBtn">
+            ☰
+            <span class="sr" data-i18n="menu">القائمة</span>
+        </button>
+        <nav id="navLinks" class="nav-links">
+            <a href="#home" data-i18n="home">الرئيسية</a>
+            <a href="#map" data-i18n="map">خريطة المغامرة</a>
+            <a href="#discover" data-i18n="discover">تعرّف علينا</a>
+            <a href="#places" data-i18n="explore">اكتشف الأماكن</a>
+            <a href="#food" data-i18n="food">أكلاتنا الشعبية</a>
+            <a href="#nature" data-i18n="nature">الطبيعة</a>
+            <a href="#heritage" data-i18n="heritage">تراثنا</a>
+            <a href="#quiz" data-i18n="quiz">اختبر معلوماتك</a>
+        </nav>
+        <div class="lang">
+            <button data-lang="ar" aria-pressed="true">العربية</button>
+            <span>|</span>
+            <button data-lang="en" aria-pressed="false">English</button>
+        </div>
+    </header>
+
+    <!-- Home -->
+    <main id="main">
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p class="tag" data-i18n="tagline">مغامرة صغيرة لاكتشاف عالم كبير!</p>
+                <h1 data-i18n="heroTitle">أهلاً بيك في مغامرة شمال سيناء!</h1>
+                <p class="lead" data-i18n="heroDesc"></p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="#discover" data-i18n="startBtn">ابدأ المغامرة</a>
+                    <a class="btn btn-ghost" href="#map" data-i18n="mapBtn">شوف خريطة الرحلة</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img src="assets/images/boy.svg" data-i18n-alt="explorerAlt" width="360" height="400">
+            </div>
+            <div class="dunes"></div>
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-bar-wrap">
+            <div class="journal">
+                <div class="journal-head">
+                    <h2 id="progTitle" data-i18n="journal">دفتر المستكشف</h2>
+                    <p class="rank">
+                        <span data-i18n="rankLabel">لقبك:</span>
+                        <strong id="rank"></strong>
+                    </p>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <b id="statPlaces">0/6</b>
+                        <span data-i18n="statPlaces">أماكن مكتشفة</span>
+                    </div>
+                    <div class="stat">
+                        <b id="statChallenges">0/3</b>
+                        <span data-i18n="statChallenges">تحديات مكتملة</span>
+                    </div>
+                    <div class="stat">
+                        <b id="statBadges">0/5</b>
+                        <span data-i18n="statBadges">شارات</span>
+                    </div>
+                </div>
+                <ul class="badges" id="badges"></ul>
+                <button class="btn btn-small btn-ghost" id="resetProgress" data-i18n="reset">
+                    ابدأ من جديد
+                </button>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section id="map" class="section">
+            <h2 class="sec-title" data-i18n="mapTitle"></h2>
+            <p class="sec-sub" data-i18n="mapSub"></p>
+            <div class="map-wrap">
+                <svg id="mapSvg" viewBox="0 0 1000 560">
+                    <rect width="1000" height="560" fill="#F4E5C2"/>
+                    <path d="M0 0 H1000 V170 C900 175 820 190 760 200 C690 212 600 190 520 175 C430 160 330 150 240 160 C160 168 80 190 0 205 Z" fill="#48A9C5"/>
+                    <path d="M250 205 C320 180 430 178 520 195 C590 208 650 220 690 228 C650 262 560 270 470 262 C380 255 300 250 250 205 Z" fill="#7cc6d9" stroke="#fff" stroke-width="3"/>
+                    <ellipse cx="672" cy="232" rx="42" ry="22" fill="#66865B"/>
+                    <g fill="#E9C98E">
+                        <path d="M120 470 q60 -50 120 0z"/>
+                        <path d="M380 500 q80 -70 160 0z"/>
+                        <path d="M640 470 q70 -55 140 0z"/>
+                        <path d="M820 520 q60 -45 120 0z"/>
+                    </g>
+                    <g class="palm" transform="translate(830,250)">
+                        <rect x="-3" y="0" width="6" height="34" rx="3" fill="#493629"/>
+                        <path d="M0 0 q-22 -6 -30 8 M0 0 q22 -6 30 8 M0 0 q-14 -18 -26 -14 M0 0 q14 -18 26 -14" stroke="#66865B" stroke-width="6" fill="none"/>
+                    </g>
+                    <g class="palm" transform="translate(880,262)">
+                        <rect x="-3" y="0" width="6" height="30" rx="3" fill="#493629"/>
+                        <path d="M0 0 q-20 -6 -26 8 M0 0 q20 -6 26 8 M0 0 q-12 -16 -22 -12 M0 0 q12 -16 22 -12" stroke="#66865B" stroke-width="5" fill="none"/>
+                    </g>
+                    <g class="birds" stroke="#493629" stroke-width="2.5" fill="none">
+                        <path d="M560 120 q8 -8 16 0 q8 -8 16 0"/>
+                        <path d="M610 100 q6 -6 12 0 q6 -6 12 0"/>
+                        <path d="M650 128 q7 -7 14 0 q7 -7 14 0"/>
+                    </g>
+                    <text x="500" y="70" class="map-label sea" data-i18n="mapSea" text-anchor="middle">البحر المتوسط</text>
+                    <text x="500" y="420" class="map-label" data-i18n="mapDesert" text-anchor="middle">صحراء شمال سيناء</text>
+                    <text x="40" y="540" class="map-label small" data-i18n="mapWest">← غرباً: قناة السويس</text>
+                    <text x="960" y="540" class="map-label small" data-i18n="mapEast" text-anchor="end">شرقاً: رفح →</text>
+                    <g id="markers"></g>
+                </svg>
+                <p class="map-note" data-i18n="mapNote"></p>
+            </div>
+        </section>
+
+        <!-- Discover -->
+        <section id="discover" class="section alt">
+            <h2 class="sec-title" data-i18n="discoverTitle"></h2>
+            <p class="sec-sub" data-i18n="discoverSub"></p>
+            <div class="grid cards" id="discoverGrid"></div>
+        </section>
+
+        <!-- Places -->
+        <section id="places" class="section">
+            <h2 class="sec-title" data-i18n="placesTitle"></h2>
+            <p class="sec-sub" data-i18n="placesSub"></p>
+            <div class="grid cards" id="placesGrid"></div>
+        </section>
+
+        <!-- Food -->
+        <section id="food" class="section alt">
+            <h2 class="sec-title" data-i18n="foodTitle"></h2>
+            <p class="sec-sub" data-i18n="foodSub"></p>
+            <div class="legend">
+                <span class="chip chip-local" data-i18n="localTag"></span>
+                <span class="chip chip-wide" data-i18n="wideTag"></span>
+            </div>
+            <div class="grid cards" id="foodGrid"></div>
+        </section>
+
+        <!-- Nature -->
+        <section id="nature" class="section">
+            <h2 class="sec-title" data-i18n="natureTitle"></h2>
+            <p class="sec-sub" data-i18n="natureSub"></p>
+            <div class="grid cards" id="natureGrid"></div>
+        </section>
+
+        <!-- Heritage -->
+        <section id="heritage" class="section alt">
+            <h2 class="sec-title" data-i18n="heritageTitle"></h2>
+            <p class="sec-sub" data-i18n="heritageSub"></p>
+            <div class="grid cards" id="heritageGrid"></div>
+        </section>
+
+        <!-- Quiz -->
+        <section id="quiz" class="section">
+            <h2 class="sec-title" data-i18n="quizTitle"></h2>
+            <p class="sec-sub" data-i18n="quizSub"></p>
+            <div class="quiz card" id="quizBox"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p data-i18n="footer"></p>
+        <p class="small" data-i18n="sources"></p>
+    </footer>
+
+    <!-- Information Panel -->
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="panel" id="panel" hidden>
+        <button class="close" id="panelClose" data-i18n-aria="close" aria-label="إغلاق">✕</button>
+        <div id="panelBody"></div>
+    </aside>
+
+    <!-- Voice Reader -->
+    <div class="narrator" id="narrator" hidden>
+        <img src="assets/icons/boy.svg" width="44" height="44">
+        <span id="narratorText"></span>
+        <button id="nPause" class="btn btn-small"></button>
+        <button id="nStop" class="btn btn-small btn-ghost"></button>
+    </div>
+
+    <!-- Messages -->
+    <div class="toast" id="toast"></div>
+    <!-- JavaScript File -->
+    <script src="js/main.js"></script>
+</body>
+</html>
